@@ -1,0 +1,693 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>IoT • From sensing to motion</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:850px;padding:16px;background:#edf3f4;color:#17354a;font:17px/1.55 system-ui}header,article,nav{background:white;border-radius:16px;padding:clamp(16px,4vw,34px);margin-bottom:18px}header,pre{background:#102d41;color:#f8fcff}header small{color:#6fe1c6}h1,h2{line-height:1.16;margin:.45em 0}h1{font-size:clamp(32px,6vw,54px)}small,b,a{color:#006b62;font-weight:700}small{letter-spacing:.09em}a{display:inline-block;padding:6px 0}nav div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:4px}nav a{font-weight:500;text-decoration:none;border-bottom:1px solid #dae6ea}summary{cursor:pointer;background:#def3ec;color:#07584e;padding:12px;border-radius:8px;font-weight:bold}details{margin:10px 0}section{padding-top:14px}section p{margin-top:3px}pre{overflow:auto;padding:16px;font:14px/1.55 monospace;border-radius:8px}li{margin:8px 0}ol{padding-left:22px}article:target{outline:2px solid #09877c}@media print{pre{white-space:pre-wrap}article{break-before:page}}</style>
+<header><small>IoT PRACTICALS &nbsp; / &nbsp; 01–24</small><h1>From sensing to motion</h1>Arduino UNO R3 &nbsp;·&nbsp; Classic ESP32 DevKit<br>20 inputs &nbsp; / &nbsp; 3 motors &nbsp; / &nbsp; 1 mini project</header>
+<article><h2>Your first experiment</h2><p>Start with the button. Its two states teach you how a controller makes a decision. Next, try the light sensor to see a range of numbers. Finish with the magnetic gate to turn a reading into movement.</p>
+<ol><li>Pick one lab and expand your board below. Unplug power before changing connections. Pin numbers mean UNO digital pins or ESP32 GPIO numbers, never header positions.</li>
+<li>In Arduino IDE, open Boards Manager. Install Arduino AVR Boards for the UNO R3 or esp32 by Espressif Systems (3.x) for the classic ESP32-WROOM-32 DevKit. For ESP32, use ESP32 Dev Module if it matches your board. Other variants such as C3 and S3 need different pin choices.</li>
+<li>Install the libraries listed in the lab via Library Manager. Accept dependencies. Extract the ZIP, open the matching board folder and double-click the lab’s .ino file. Alternatively copy one entire sketch below into an empty sketch.</li>
+<li>Connect a USB data cable. Select the board and port, click Verify, then Upload. Open Serial Monitor at <b>115200 baud</b>. If you missed a startup message, press reset once.</li></ol>
+<p><b>How to read the code</b> &nbsp; setup() runs once. loop() repeats. pinMode sets the role of a pin. digitalRead reads HIGH or LOW. analogRead measures voltage as a number. delay(1000) waits one second.</p>
+<p><b>Reading a divider</b> &nbsp; The junction voltage equals supply voltage × bottom resistance ÷ total resistance. Two equal resistors give half the supply. UNO readings run from 0 to 1023 at the default reference. Classic ESP32 readings default to 0–4095. Its ADC can saturate before 3.3 V. GPIO34 is input only. For voltage use analogReadMilliVolts on ESP32.</p>
+<p><b>Power check</b> &nbsp; UNO R3 uses 5 V logic. ESP32 uses 3.3 V logic. Never connect a 5 V output directly to an ESP32 input. Check the exact module’s supply and output ratings, including pull-ups. Use only one experiment at a time. Pins repeat across labs.</p>
+<p><b>Motor check</b> &nbsp; Use a separate regulated supply sized for starting and stall current. Connect grounds together. Keep the external positive motor rail separate from the USB-powered board. Never power a motor from a GPIO. Secure moving parts. Disconnect power immediately if the board heats up or a motor jams. Check polarity, shorts and supply ratings before retrying.</p></article>
+<nav id=list><h2>Choose a lab</h2><div><a href="#l1"><small>01</small> Push button</a><a href="#l2"><small>02</small> Magnetic reed switch</a><a href="#l3"><small>03</small> Hall effect switch</a><a href="#l4"><small>04</small> Tilt switch</a><a href="#l5"><small>05</small> PIR motion · HC-SR501</a><a href="#l6"><small>06</small> IR obstacle detector</a><a href="#l7"><small>07</small> Capacitive touch · TTP223</a><a href="#l8"><small>08</small> Potentiometer</a><a href="#l9"><small>09</small> Light sensor · LDR</a><a href="#l10"><small>10</small> Force sensor · FSR</a><a href="#l11"><small>11</small> Temperature · NTC thermistor</a><a href="#l12"><small>12</small> Capacitive soil moisture</a><a href="#l13"><small>13</small> Temperature · TMP36</a><a href="#l14"><small>14</small> Humidity &amp; temperature · DHT11</a><a href="#l15"><small>15</small> Humidity &amp; temperature · DHT22</a><a href="#l16"><small>16</small> Ultrasonic distance · HC-SR04</a><a href="#l17"><small>17</small> Weather · BME280</a><a href="#l18"><small>18</small> Acceleration &amp; rotation · MPU6050</a><a href="#l19"><small>19</small> Water level · float switch</a><a href="#l20"><small>20</small> Sound level · analog microphone</a><a href="#l21"><small>21</small> Positional servo · SG90</a><a href="#l22"><small>22</small> Brushed DC motor · DRV8833</a><a href="#l23"><small>23</small> Geared stepper · 28BYJ-48</a><a href="#l24"><small>24</small> Mini project · magnetic gate</a></div></nav><article id="l1"><small>LAB 01 &nbsp; / &nbsp; DIGITAL</small><h2>Push button</h2><p>A switch closes a circuit. The internal pull-up holds the input HIGH while open. Pressing the button connects it to ground.</p><p><b>Try it</b> &nbsp;Hold the button to see PRESSED. If always pressed, check the pair of legs.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Connect two opposite switch contacts between pin 2 and GND. On a four-leg button, use a pair that connects only when pressed.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(2, INPUT_PULLUP);
+}
+
+void loop() {
+  bool active = digitalRead(2) == LOW;
+  Serial.println(active ? &quot;PRESSED&quot; : &quot;RELEASED&quot;);
+  delay(150);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Connect two opposite switch contacts between pin 27 and GND. On a four-leg button, use a pair that connects only when pressed.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(27, INPUT_PULLUP);
+}
+
+void loop() {
+  bool active = digitalRead(27) == LOW;
+  Serial.println(active ? &quot;PRESSED&quot; : &quot;RELEASED&quot;);
+  delay(150);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l2"><small>LAB 02 &nbsp; / &nbsp; DIGITAL</small><h2>Magnetic reed switch</h2><p>A magnet pulls two metal contacts together inside a sealed tube. This makes a simple door sensor.</p><p><b>Try it</b> &nbsp;Bring a magnet close, then move it away. CLOSED refers to the contacts.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Normally open bare reed switch between pin 2 and GND.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(2, INPUT_PULLUP);
+}
+
+void loop() {
+  bool active = digitalRead(2) == LOW;
+  Serial.println(active ? &quot;CLOSED&quot; : &quot;OPEN&quot;);
+  delay(150);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Normally open bare reed switch between pin 27 and GND.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(27, INPUT_PULLUP);
+}
+
+void loop() {
+  bool active = digitalRead(27) == LOW;
+  Serial.println(active ? &quot;CLOSED&quot; : &quot;OPEN&quot;);
+  delay(150);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l3"><small>LAB 03 &nbsp; / &nbsp; DIGITAL</small><h2>Hall effect switch</h2><p>A magnetic field creates a small voltage in a semiconductor. A digital Hall switch uses a threshold to report magnet presence without moving contacts.</p><p><b>Try it</b> &nbsp;Approach the sensing face with a magnet. If using a unipolar part, try the opposite pole.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a 3.3–5 V compatible digital open-drain Hall switch such as a DRV5033. VCC to 5 V, GND to ground, OUT to pin 2. Add 10 kΩ from OUT to 5 V and 100 nF across supply pins. Check the package pinout.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(2, INPUT_PULLUP);
+}
+
+void loop() {
+  bool active = digitalRead(2) == LOW;
+  Serial.println(active ? &quot;MAGNET NEAR&quot; : &quot;MAGNET AWAY&quot;);
+  delay(150);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a 3.3–5 V compatible digital open-drain Hall switch such as a DRV5033. VCC to 3.3 V, GND to ground, OUT to pin 27. Add 10 kΩ from OUT to 3.3 V and 100 nF across supply pins. Check the package pinout.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(27, INPUT_PULLUP);
+}
+
+void loop() {
+  bool active = digitalRead(27) == LOW;
+  Serial.println(active ? &quot;MAGNET NEAR&quot; : &quot;MAGNET AWAY&quot;);
+  delay(150);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l4"><small>LAB 04 &nbsp; / &nbsp; DIGITAL</small><h2>Tilt switch</h2><p>A moving ball opens or closes contacts as the switch tilts. It reports orientation in two states.</p><p><b>Try it</b> &nbsp;Rotate slowly. Rapid changes near the switching angle are contact bounce.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Bare ball tilt switch between pin 2 and GND.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(2, INPUT_PULLUP);
+}
+
+void loop() {
+  bool active = digitalRead(2) == LOW;
+  Serial.println(active ? &quot;CLOSED&quot; : &quot;OPEN&quot;);
+  delay(150);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Bare ball tilt switch between pin 27 and GND.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(27, INPUT_PULLUP);
+}
+
+void loop() {
+  bool active = digitalRead(27) == LOW;
+  Serial.println(active ? &quot;CLOSED&quot; : &quot;OPEN&quot;);
+  delay(150);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l5"><small>LAB 05 &nbsp; / &nbsp; DIGITAL</small><h2>PIR motion · HC-SR501</h2><p>A passive infrared sensor detects changes in thermal radiation across zones of its lens. A stationary person may stop triggering it.</p><p><b>Try it</b> &nbsp;Wait 60 seconds, then walk across the lens. The onboard timer can keep the output HIGH after motion ends.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>VCC to regulated 5 V, GND to common ground, 3.3 V OUT to pin 2. Check labels on your module.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(2, INPUT);
+}
+
+void loop() {
+  bool active = digitalRead(2) == HIGH;
+  Serial.println(active ? &quot;MOTION&quot; : &quot;IDLE&quot;);
+  delay(150);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>VCC to regulated 5 V, GND to common ground, 3.3 V OUT to pin 27. Check labels on your module.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(27, INPUT);
+}
+
+void loop() {
+  bool active = digitalRead(27) == HIGH;
+  Serial.println(active ? &quot;MOTION&quot; : &quot;IDLE&quot;);
+  delay(150);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l6"><small>LAB 06 &nbsp; / &nbsp; DIGITAL</small><h2>IR obstacle detector</h2><p>An infrared LED illuminates a nearby object. A receiver and comparator switch when enough reflected light returns.</p><p><b>Try it</b> &nbsp;Move white paper toward the detector and adjust its trim screw. Black surfaces can give a shorter range.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use an active-low reflective module rated for 5 V. VCC to 5 V, GND to ground, DO to pin 2. Leave AO disconnected.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(2, INPUT);
+}
+
+void loop() {
+  bool active = digitalRead(2) == LOW;
+  Serial.println(active ? &quot;OBJECT&quot; : &quot;CLEAR&quot;);
+  delay(150);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use an active-low reflective module rated for 3.3 V. VCC to 3.3 V, GND to ground, DO to pin 27. Leave AO disconnected.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(27, INPUT);
+}
+
+void loop() {
+  bool active = digitalRead(27) == LOW;
+  Serial.println(active ? &quot;OBJECT&quot; : &quot;CLEAR&quot;);
+  delay(150);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l7"><small>LAB 07 &nbsp; / &nbsp; DIGITAL</small><h2>Capacitive touch · TTP223</h2><p>A finger changes the capacitance of the pad. The chip detects the change through a thin insulating layer.</p><p><b>Try it</b> &nbsp;Keep fingers away during startup, then touch and release the pad.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use default momentary active-high mode. VCC to 5 V, GND to ground, I/O to pin 2.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(2, INPUT);
+}
+
+void loop() {
+  bool active = digitalRead(2) == HIGH;
+  Serial.println(active ? &quot;TOUCHED&quot; : &quot;IDLE&quot;);
+  delay(150);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use default momentary active-high mode. VCC to 3.3 V, GND to ground, I/O to pin 27.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(27, INPUT);
+}
+
+void loop() {
+  bool active = digitalRead(27) == HIGH;
+  Serial.println(active ? &quot;TOUCHED&quot; : &quot;IDLE&quot;);
+  delay(150);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l8"><small>LAB 08 &nbsp; / &nbsp; ANALOG</small><h2>Potentiometer</h2><p>A rotating contact divides the voltage across a resistive track. This is a useful first test of the analog-to-digital converter (ADC).</p><p><b>Try it</b> &nbsp;Turn slowly. The reading should sweep between the low and high ends. Swap outer terminals to reverse direction.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>10 kΩ potentiometer outer terminals to 5 V and GND. Centre wiper to A0.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(A0);
+  Serial.println(raw);
+  delay(250);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>10 kΩ potentiometer outer terminals to 3.3 V and GND. Centre wiper to 34.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(34);
+  Serial.println(raw);
+  delay(250);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l9"><small>LAB 09 &nbsp; / &nbsp; ANALOG</small><h2>Light sensor · LDR</h2><p>Light lowers the resistance of a light-dependent resistor. In this divider, the voltage at the junction rises as light increases.</p><p><b>Try it</b> &nbsp;Cover the LDR, then shine a torch. Record both values and use their midpoint as a starting threshold. Counts are relative brightness, not lux.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Connect the LDR between 5 V and A0. Connect a 10 kΩ resistor from that same A0 junction to GND.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(A0);
+  Serial.println(raw);
+  delay(250);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Connect the LDR between 3.3 V and 34. Connect a 10 kΩ resistor from that same 34 junction to GND.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(34);
+  Serial.println(raw);
+  delay(250);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l10"><small>LAB 10 &nbsp; / &nbsp; ANALOG</small><h2>Force sensor · FSR</h2><p>A force-sensitive resistor becomes more conductive as pressure increases. The divider converts that change into a voltage.</p><p><b>Try it</b> &nbsp;Press gently with a fingertip. Larger readings indicate greater force. Measuring newtons needs calibration.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Connect the FSR between 5 V and A0. Connect a 10 kΩ resistor from that same A0 junction to GND.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(A0);
+  Serial.println(raw);
+  delay(250);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Connect the FSR between 3.3 V and 34. Connect a 10 kΩ resistor from that same 34 junction to GND.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(34);
+  Serial.println(raw);
+  delay(250);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l11"><small>LAB 11 &nbsp; / &nbsp; ANALOG</small><h2>Temperature · NTC thermistor</h2><p>A negative temperature coefficient thermistor loses resistance as it warms. With the NTC on top of the divider, the reading rises.</p><p><b>Try it</b> &nbsp;Warm it between your fingers. Readings are ADC counts. Use lab 13 for a direct Celsius reading.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Connect a 10 kΩ NTC between 5 V and A0. Connect a 10 kΩ resistor from that same A0 junction to GND.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(A0);
+  Serial.println(raw);
+  delay(250);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Connect a 10 kΩ NTC between 3.3 V and 34. Connect a 10 kΩ resistor from that same 34 junction to GND.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(34);
+  Serial.println(raw);
+  delay(250);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l12"><small>LAB 12 &nbsp; / &nbsp; ANALOG</small><h2>Capacitive soil moisture</h2><p>Water changes the dielectric properties around the probe. The electronics convert the change in capacitance to a voltage.</p><p><b>Try it</b> &nbsp;Record readings in dry and moist soil at equal depth. Many probes read lower when wet. Choose a threshold halfway between your readings.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a capacitive probe rated for 5 V. VCC to 5 V, GND to ground, AO to A0. Keep electronics dry.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(A0);
+  Serial.println(raw);
+  delay(250);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a capacitive probe rated for 3.3 V. VCC to 3.3 V, GND to ground, AO to 34. Keep electronics dry.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(34);
+  Serial.println(raw);
+  delay(250);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l13"><small>LAB 13 &nbsp; / &nbsp; ANALOG</small><h2>Temperature · TMP36</h2><p>The TMP36 produces 0.5 V at 0 °C and adds 10 mV per degree. For example, 0.75 V corresponds to 25 °C.</p><p><b>Try it</b> &nbsp;Warm gently with fingers. For UNO accuracy replace 5.0 with the measured supply voltage. An LM35 uses a different offset.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Bare TMP36 in TO-92 package, flat face toward you and legs down. Left to 5 V, middle to A0, right to GND. Verify part marking before power.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  float volts = analogRead(A0) * (5.0 / 1023.0);
+  float tempC = (volts - 0.5) * 100;
+  Serial.print(tempC, 1);
+  Serial.println(&quot; C&quot;);
+  delay(1000);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Bare TMP36 in TO-92 package, flat face toward you and legs down. Left to 3.3 V, middle to 34, right to GND. Verify part marking before power.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  float volts = analogReadMilliVolts(34) / 1000.0;
+  float tempC = (volts - 0.5) * 100;
+  Serial.print(tempC, 1);
+  Serial.println(&quot; C&quot;);
+  delay(1000);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l14"><small>LAB 14 &nbsp; / &nbsp; TIMED DIGITAL</small><h2>Humidity &amp; temperature · DHT11</h2><p>A humidity-sensitive capacitor and a temperature element feed a digital circuit. The sensor sends both measurements over one data pin.</p><p><b>Try it</b> &nbsp;Look for °C and relative humidity (% RH). If reads fail, check the model, pull-up and supply. Leave at least two seconds between reads.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a DHT11 breakout explicitly rated for 5 V. VCC to 5 V, GND to ground, DATA to pin 2. If missing on the board, add a 10 kΩ pull-up from DATA to 5 V.</p><b>Library Manager</b><p>DHT sensor library by Adafruit + Adafruit Unified Sensor</p><pre>#include &lt;DHT.h&gt;
+DHT sensor(2, DHT11);
+
+void setup() {
+  Serial.begin(115200);
+  sensor.begin();
+}
+
+void loop() {
+  delay(2500);
+  float h = sensor.readHumidity();
+  float t = sensor.readTemperature();
+  if (isnan(h) || isnan(t)) {
+    Serial.println(&quot;Read failed&quot;);
+    return;
+  }
+  Serial.print(t, 1);
+  Serial.print(&quot; C   &quot;);
+  Serial.print(h, 1);
+  Serial.println(&quot; % RH&quot;);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a DHT11 breakout explicitly rated for 3.3 V. VCC to 3.3 V, GND to ground, DATA to pin 27. If missing on the board, add a 10 kΩ pull-up from DATA to 3.3 V.</p><b>Library Manager</b><p>DHT sensor library by Adafruit + Adafruit Unified Sensor</p><pre>#include &lt;DHT.h&gt;
+DHT sensor(27, DHT11);
+
+void setup() {
+  Serial.begin(115200);
+  sensor.begin();
+}
+
+void loop() {
+  delay(2500);
+  float h = sensor.readHumidity();
+  float t = sensor.readTemperature();
+  if (isnan(h) || isnan(t)) {
+    Serial.println(&quot;Read failed&quot;);
+    return;
+  }
+  Serial.print(t, 1);
+  Serial.print(&quot; C   &quot;);
+  Serial.print(h, 1);
+  Serial.println(&quot; % RH&quot;);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l15"><small>LAB 15 &nbsp; / &nbsp; TIMED DIGITAL</small><h2>Humidity &amp; temperature · DHT22</h2><p>A humidity-sensitive capacitor and a temperature element feed a digital circuit. The sensor sends both measurements over one data pin.</p><p><b>Try it</b> &nbsp;Look for °C and relative humidity (% RH). If reads fail, check the model, pull-up and supply. Leave at least two seconds between reads.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a DHT22 breakout explicitly rated for 5 V. VCC to 5 V, GND to ground, DATA to pin 2. If missing on the board, add a 10 kΩ pull-up from DATA to 5 V.</p><b>Library Manager</b><p>DHT sensor library by Adafruit + Adafruit Unified Sensor</p><pre>#include &lt;DHT.h&gt;
+DHT sensor(2, DHT22);
+
+void setup() {
+  Serial.begin(115200);
+  sensor.begin();
+}
+
+void loop() {
+  delay(2500);
+  float h = sensor.readHumidity();
+  float t = sensor.readTemperature();
+  if (isnan(h) || isnan(t)) {
+    Serial.println(&quot;Read failed&quot;);
+    return;
+  }
+  Serial.print(t, 1);
+  Serial.print(&quot; C   &quot;);
+  Serial.print(h, 1);
+  Serial.println(&quot; % RH&quot;);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a DHT22 breakout explicitly rated for 3.3 V. VCC to 3.3 V, GND to ground, DATA to pin 27. If missing on the board, add a 10 kΩ pull-up from DATA to 3.3 V.</p><b>Library Manager</b><p>DHT sensor library by Adafruit + Adafruit Unified Sensor</p><pre>#include &lt;DHT.h&gt;
+DHT sensor(27, DHT22);
+
+void setup() {
+  Serial.begin(115200);
+  sensor.begin();
+}
+
+void loop() {
+  delay(2500);
+  float h = sensor.readHumidity();
+  float t = sensor.readTemperature();
+  if (isnan(h) || isnan(t)) {
+    Serial.println(&quot;Read failed&quot;);
+    return;
+  }
+  Serial.print(t, 1);
+  Serial.print(&quot; C   &quot;);
+  Serial.print(h, 1);
+  Serial.println(&quot; % RH&quot;);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l16"><small>LAB 16 &nbsp; / &nbsp; PULSE TIMING</small><h2>Ultrasonic distance · HC-SR04</h2><p>The module emits an ultrasound burst. ECHO stays high during the round trip. At room temperature sound travels about 0.0343 cm per microsecond. Divide by two for one-way distance.</p><p><b>Try it</b> &nbsp;Hold a flat book 20 cm away. Expect roughly 1,166 µs for the round trip. A timeout means no usable echo.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>VCC to regulated 5 V, GND to common ground, TRIG to pin 7. ECHO directly to D8.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(7, OUTPUT);
+  pinMode(8, INPUT);
+}
+
+void loop() {
+  digitalWrite(7, LOW);
+  delayMicroseconds(2);
+  digitalWrite(7, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(7, LOW);
+  unsigned long us = pulseIn(8, HIGH, 30000UL);
+  if (us == 0) {
+    Serial.println(&quot;No echo&quot;);
+  } else {
+    Serial.print(us * 0.0343 / 2, 1);
+    Serial.println(&quot; cm&quot;);
+  }
+  delay(250);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>VCC to regulated 5 V, GND to common ground, TRIG to pin 25. ECHO through 1 kΩ to GPIO26. Connect 1.8 kΩ from GPIO26 to GND. This reduces a 5 V echo to about 3.21 V.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(25, OUTPUT);
+  pinMode(26, INPUT);
+}
+
+void loop() {
+  digitalWrite(25, LOW);
+  delayMicroseconds(2);
+  digitalWrite(25, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(25, LOW);
+  unsigned long us = pulseIn(26, HIGH, 30000UL);
+  if (us == 0) {
+    Serial.println(&quot;No echo&quot;);
+  } else {
+    Serial.print(us * 0.0343 / 2, 1);
+    Serial.println(&quot; cm&quot;);
+  }
+  delay(250);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l17"><small>LAB 17 &nbsp; / &nbsp; I²C</small><h2>Weather · BME280</h2><p>The chip senses air pressure, temperature and humidity. I²C carries data over SDA while SCL provides the clock. Each device has an address.</p><p><b>Try it</b> &nbsp;Expect local station pressure in hPa. It decreases at higher elevations. If missing, check the address and confirm the chip is a BME280.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use the Adafruit breakout with regulator and level shifting. VIN to 5 V, GND to ground, SDA to A4, SCL to A5.</p><b>Library Manager</b><p>Adafruit BME280 Library, Adafruit Unified Sensor and Adafruit BusIO</p><pre>#include &lt;Wire.h&gt;
+#include &lt;Adafruit_BME280.h&gt;
+Adafruit_BME280 bme;
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin();
+  if (!bme.begin(0x77) &amp;&amp; !bme.begin(0x76)) {
+    Serial.println(&quot;BME280 missing&quot;);
+    while (true) delay(1000);
+  }
+}
+
+void loop() {
+  Serial.print(bme.readTemperature());
+  Serial.print(&quot; C   &quot;);
+  Serial.print(bme.readHumidity());
+  Serial.print(&quot; % RH   &quot;);
+  Serial.print(bme.readPressure() / 100.0);
+  Serial.println(&quot; hPa&quot;);
+  delay(1500);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use the Adafruit breakout with regulator and level shifting. VIN to 3.3 V, GND to ground, SDA to GPIO21, SCL to GPIO22.</p><b>Library Manager</b><p>Adafruit BME280 Library, Adafruit Unified Sensor and Adafruit BusIO</p><pre>#include &lt;Wire.h&gt;
+#include &lt;Adafruit_BME280.h&gt;
+Adafruit_BME280 bme;
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin(21, 22);
+  if (!bme.begin(0x77) &amp;&amp; !bme.begin(0x76)) {
+    Serial.println(&quot;BME280 missing&quot;);
+    while (true) delay(1000);
+  }
+}
+
+void loop() {
+  Serial.print(bme.readTemperature());
+  Serial.print(&quot; C   &quot;);
+  Serial.print(bme.readHumidity());
+  Serial.print(&quot; % RH   &quot;);
+  Serial.print(bme.readPressure() / 100.0);
+  Serial.println(&quot; hPa&quot;);
+  delay(1500);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l18"><small>LAB 18 &nbsp; / &nbsp; I²C</small><h2>Acceleration &amp; rotation · MPU6050</h2><p>Tiny moving structures measure acceleration along three axes. A gyroscope measures rotation rate. This example prints X, Y and Z acceleration and rotation rate around Z.</p><p><b>Try it</b> &nbsp;Lay the board flat. One axis should read about ±9.8 m/s² due to gravity. Turn it on the desk and watch the last number change.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use the Adafruit breakout with regulator and level shifting. VIN to 5 V, GND to ground, SDA to A4, SCL to A5. Leave AD0 low for 0x68.</p><b>Library Manager</b><p>Adafruit MPU6050, Adafruit Unified Sensor and Adafruit BusIO</p><pre>#include &lt;Wire.h&gt;
+#include &lt;Adafruit_MPU6050.h&gt;
+Adafruit_MPU6050 imu;
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin();
+  if (!imu.begin()) {
+    Serial.println(&quot;MPU6050 missing&quot;);
+    while (true) delay(1000);
+  }
+}
+
+void loop() {
+  sensors_event_t a, g, t;
+  imu.getEvent(&amp;a, &amp;g, &amp;t);
+  Serial.print(a.acceleration.x);
+  Serial.print(&quot;, &quot;);
+  Serial.print(a.acceleration.y);
+  Serial.print(&quot;, &quot;);
+  Serial.print(a.acceleration.z);
+  Serial.print(&quot; m/s^2   Z: &quot;);
+  Serial.print(g.gyro.z);
+  Serial.println(&quot; rad/s&quot;);
+  delay(200);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use the Adafruit breakout with regulator and level shifting. VIN to 3.3 V, GND to ground, SDA to GPIO21, SCL to GPIO22. Leave AD0 low for 0x68.</p><b>Library Manager</b><p>Adafruit MPU6050, Adafruit Unified Sensor and Adafruit BusIO</p><pre>#include &lt;Wire.h&gt;
+#include &lt;Adafruit_MPU6050.h&gt;
+Adafruit_MPU6050 imu;
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin(21, 22);
+  if (!imu.begin()) {
+    Serial.println(&quot;MPU6050 missing&quot;);
+    while (true) delay(1000);
+  }
+}
+
+void loop() {
+  sensors_event_t a, g, t;
+  imu.getEvent(&amp;a, &amp;g, &amp;t);
+  Serial.print(a.acceleration.x);
+  Serial.print(&quot;, &quot;);
+  Serial.print(a.acceleration.y);
+  Serial.print(&quot;, &quot;);
+  Serial.print(a.acceleration.z);
+  Serial.print(&quot; m/s^2   Z: &quot;);
+  Serial.print(g.gyro.z);
+  Serial.println(&quot; rad/s&quot;);
+  delay(200);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l19"><small>LAB 19 &nbsp; / &nbsp; DIGITAL</small><h2>Water level · float switch</h2><p>A floating magnet moves with the water level and operates a reed switch. The mounting direction determines which level closes it.</p><p><b>Try it</b> &nbsp;Slide the float by hand first. Record whether CLOSED corresponds to a high or low water level.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a passive two-wire float switch between pin 2 and GND. Keep the board and connections dry.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(2, INPUT_PULLUP);
+}
+
+void loop() {
+  bool active = digitalRead(2) == LOW;
+  Serial.println(active ? &quot;CLOSED&quot; : &quot;OPEN&quot;);
+  delay(150);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a passive two-wire float switch between pin 27 and GND. Keep the board and connections dry.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(27, INPUT_PULLUP);
+}
+
+void loop() {
+  bool active = digitalRead(27) == LOW;
+  Serial.println(active ? &quot;CLOSED&quot; : &quot;OPEN&quot;);
+  delay(150);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l20"><small>LAB 20 &nbsp; / &nbsp; ANALOG</small><h2>Sound level · analog microphone</h2><p>A microphone turns air pressure changes into a varying voltage. The difference between the maximum and minimum samples estimates sound amplitude.</p><p><b>Try it</b> &nbsp;Compare a quiet room with a clap. The peak-to-peak count should increase. This is a relative reading, not calibrated decibels.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a MAX4466 analog microphone breakout. VCC to 5 V, GND to ground and OUT to A0.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int lowValue = 4095, highValue = 0;
+  unsigned long start = millis();
+  while (millis() - start &lt; 50) {
+    int v = analogRead(A0);
+    if (v &lt; lowValue) lowValue = v;
+    if (v &gt; highValue) highValue = v;
+  }
+  Serial.println(highValue - lowValue);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a MAX4466 analog microphone breakout. VCC to 3.3 V, GND to ground and OUT to 34.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int lowValue = 4095, highValue = 0;
+  unsigned long start = millis();
+  while (millis() - start &lt; 50) {
+    int v = analogRead(34);
+    if (v &lt; lowValue) lowValue = v;
+    if (v &gt; highValue) highValue = v;
+  }
+  Serial.println(highValue - lowValue);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l21"><small>LAB 21 &nbsp; / &nbsp; MOTOR</small><h2>Positional servo · SG90</h2><p>Internal feedback compares the shaft position with a target encoded by pulse width. The conservative pulse range here keeps clear of mechanical stops. Actual angles depend on calibration.</p><p><b>Try it</b> &nbsp;Remove the load. Watch the horn move between two positions. Disconnect power if it stalls, buzzes continuously or heats up.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>SG90 positional servo signal to pin 9, red to external regulated 5 V, brown/black to external GND. Join board GND to external GND.</p><b>Library Manager</b><p>Servo by Arduino</p><pre>#include &lt;Servo.h&gt;
+Servo arm;
+
+void setup() {
+  Serial.begin(115200);
+  arm.attach(9, 1000, 2000);
+}
+
+void loop() {
+  arm.write(45);
+  Serial.println(&quot;Command 45&quot;);
+  delay(1500);
+  arm.write(135);
+  Serial.println(&quot;Command 135&quot;);
+  delay(1500);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>SG90 positional servo signal to pin 18, red to external regulated 5 V, brown/black to external GND. Join board GND to external GND. Use a 3.3 V signal-compatible servo or a 5 V powered 74AHCT125 buffer with OE grounded.</p><b>Library Manager</b><p>ESP32Servo</p><pre>#include &lt;ESP32Servo.h&gt;
+Servo arm;
+
+void setup() {
+  Serial.begin(115200);
+  arm.attach(18, 1000, 2000);
+}
+
+void loop() {
+  arm.write(45);
+  Serial.println(&quot;Command 45&quot;);
+  delay(1500);
+  arm.write(135);
+  Serial.println(&quot;Command 135&quot;);
+  delay(1500);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l22"><small>LAB 22 &nbsp; / &nbsp; MOTOR</small><h2>Brushed DC motor · DRV8833</h2><p>A DC motor spins continuously. The driver reverses polarity to change direction. Pulse-width modulation (PWM) switches power rapidly to control average drive. A value of 160 out of 255 gives about 63% duty cycle.</p><p><b>Try it</b> &nbsp;Secure the motor with the shaft free. It runs forward for two seconds, coasts, then reverses. Let it stop fully before reversing. Increase the pauses for a heavier load.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a small 5 V brushed motor within the carrier’s current limits, including stall. DRV8833 carrier VIN/VM to external regulated 5 V, GND to common ground. AIN1 to pin 5, AIN2 to pin 6. Connect motor across AOUT1 and AOUT2. Pull nSLEEP high to 3.3 V if the carrier lacks a pull-up.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(5, OUTPUT);
+  pinMode(6, OUTPUT);
+  analogWrite(5, 0);
+  analogWrite(6, 0);
+}
+
+void loop() {
+  Serial.println(&quot;Forward&quot;);
+  analogWrite(5, 160);
+  delay(2000);
+  analogWrite(5, 0);
+  delay(2000);
+  Serial.println(&quot;Reverse&quot;);
+  analogWrite(6, 160);
+  delay(2000);
+  analogWrite(6, 0);
+  delay(2000);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a small 5 V brushed motor within the carrier’s current limits, including stall. DRV8833 carrier VIN/VM to external regulated 5 V, GND to common ground. AIN1 to pin 25, AIN2 to pin 26. Connect motor across AOUT1 and AOUT2. Pull nSLEEP high to 3.3 V if the carrier lacks a pull-up.</p><b>Library Manager</b><p>None</p><pre>void setup() {
+  Serial.begin(115200);
+  pinMode(25, OUTPUT);
+  pinMode(26, OUTPUT);
+  analogWrite(25, 0);
+  analogWrite(26, 0);
+}
+
+void loop() {
+  Serial.println(&quot;Forward&quot;);
+  analogWrite(25, 160);
+  delay(2000);
+  analogWrite(25, 0);
+  delay(2000);
+  Serial.println(&quot;Reverse&quot;);
+  analogWrite(26, 160);
+  delay(2000);
+  analogWrite(26, 0);
+  delay(2000);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l23"><small>LAB 23 &nbsp; / &nbsp; MOTOR</small><h2>Geared stepper · 28BYJ-48</h2><p>A sequence of magnetic fields pulls the rotor forward one step at a time. The gearbox multiplies torque. Around 4,096 half-steps make a revolution on many 5 V models.</p><p><b>Try it</b> &nbsp;Mark the shaft. It should move about a quarter turn and back. If it only vibrates, check the input order. Coils are released after each move so holding torque drops.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Plug the 5 V motor into the ULN2003 board. Connect IN1 through IN4 in order to 8, 9, 10, 11. Power driver + and − from external 5 V and ground. Join grounds.</p><b>Library Manager</b><p>None</p><pre>const int pins[] = {8, 9, 10, 11};
+const int pattern[] = {1,3,2,6,4,12,8,9};
+int phaseIndex = 0;
+
+void moveSteps(int direction) {
+  for (int step = 0; step &lt; 1024; step++) {
+    phaseIndex = (phaseIndex + direction + 8) % 8;
+    for (int i = 0; i &lt; 4; i++) {
+      digitalWrite(pins[i], (pattern[phaseIndex] &gt;&gt; i) &amp; 1);
+    }
+    delay(3);
+  }
+  for (int i = 0; i &lt; 4; i++) digitalWrite(pins[i], LOW);
+}
+
+void setup() {
+  Serial.begin(115200);
+  for (int i = 0; i &lt; 4; i++) pinMode(pins[i], OUTPUT);
+}
+
+void loop() {
+  Serial.println(&quot;Out&quot;);
+  moveSteps(1);
+  delay(1000);
+  Serial.println(&quot;Back&quot;);
+  moveSteps(-1);
+  delay(1000);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Plug the 5 V motor into the ULN2003 board. Connect IN1 through IN4 in order to 18, 19, 21, 22. Power driver + and − from external 5 V and ground. Join grounds. Use a driver board compatible with 3.3 V inputs or a 74AHCT125 buffer.</p><b>Library Manager</b><p>None</p><pre>const int pins[] = {18, 19, 21, 22};
+const int pattern[] = {1,3,2,6,4,12,8,9};
+int phaseIndex = 0;
+
+void moveSteps(int direction) {
+  for (int step = 0; step &lt; 1024; step++) {
+    phaseIndex = (phaseIndex + direction + 8) % 8;
+    for (int i = 0; i &lt; 4; i++) {
+      digitalWrite(pins[i], (pattern[phaseIndex] &gt;&gt; i) &amp; 1);
+    }
+    delay(3);
+  }
+  for (int i = 0; i &lt; 4; i++) digitalWrite(pins[i], LOW);
+}
+
+void setup() {
+  Serial.begin(115200);
+  for (int i = 0; i &lt; 4; i++) pinMode(pins[i], OUTPUT);
+}
+
+void loop() {
+  Serial.println(&quot;Out&quot;);
+  moveSteps(1);
+  delay(1000);
+  Serial.println(&quot;Back&quot;);
+  moveSteps(-1);
+  delay(1000);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article id="l24"><small>LAB 24 &nbsp; / &nbsp; INTEGRATION</small><h2>Mini project · magnetic gate</h2><p>The Hall switch is the input. The program chooses a position and the servo moves the model gate. This is a tabletop demonstration with an unloaded horn.</p><p><b>Try it</b> &nbsp;Keep the switch away from the servo motor’s magnet. Move a separate magnet close to open the gate. Remove it to close. The log shows commands, not measured angles.</p><details><summary>UNO R3 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a 3.3–5 V compatible digital open-drain Hall switch such as a DRV5033. VCC to 5 V, GND to ground, OUT to pin 2. Add 10 kΩ from OUT to 5 V and 100 nF across supply pins. Check the package pinout. SG90 positional servo signal to pin 9, red to external regulated 5 V, brown/black to external GND. Join board GND to external GND.</p><b>Library Manager</b><p>Servo by Arduino</p><pre>#include &lt;Servo.h&gt;
+Servo arm;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(2, INPUT_PULLUP);
+  arm.attach(9, 1000, 2000);
+}
+
+void loop() {
+  bool nearMagnet = digitalRead(2) == LOW;
+  arm.write(nearMagnet ? 135 : 45);
+  Serial.println(nearMagnet ? &quot;Open&quot; : &quot;Close&quot;);
+  delay(200);
+}
+</pre></section></details><details><summary>ESP32 · Wiring &amp; sketch</summary><section><b>Connections</b><p>Use a 3.3–5 V compatible digital open-drain Hall switch such as a DRV5033. VCC to 3.3 V, GND to ground, OUT to pin 27. Add 10 kΩ from OUT to 3.3 V and 100 nF across supply pins. Check the package pinout. SG90 positional servo signal to pin 18, red to external regulated 5 V, brown/black to external GND. Join board GND to external GND. Use a 3.3 V signal-compatible servo or a 5 V powered 74AHCT125 buffer with OE grounded.</p><b>Library Manager</b><p>ESP32Servo</p><pre>#include &lt;ESP32Servo.h&gt;
+Servo arm;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(27, INPUT_PULLUP);
+  arm.attach(18, 1000, 2000);
+}
+
+void loop() {
+  bool nearMagnet = digitalRead(27) == LOW;
+  arm.write(nearMagnet ? 135 : 45);
+  Serial.println(nearMagnet ? &quot;Open&quot; : &quot;Close&quot;);
+  delay(200);
+}
+</pre></section></details><a href="#list">↑ All labs</a></article><article><h2>Reference shelf</h2><a href="https://docs.arduino.cc/hardware/uno-rev3/">UNO R3</a> &nbsp; <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html">ESP32 ADC</a> &nbsp; <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/api/ledc.html">ESP32 PWM</a> &nbsp; <a href="https://www.ti.com/product/DRV5033">Hall switch</a> &nbsp; <a href="https://learn.adafruit.com/dht/connecting-to-a-dhtxx-sensor">DHT wiring</a> &nbsp; <a href="https://learn.adafruit.com/ultrasonic-sonar-distance-sensors/pinouts">Sonar levels</a> &nbsp; <a href="https://learn.adafruit.com/pir-passive-infrared-proximity-motion-sensor/testing-a-pir">PIR</a> &nbsp; <a href="https://docs.arduino.cc/tutorials/generic/basic-servo-control/">Servo power</a> &nbsp; <a href="https://github.com/madhephaestus/ESP32Servo">ESP32Servo</a> &nbsp; <a href="https://www.ti.com/product/DRV8833">DC driver</a> &nbsp; </article></html>
