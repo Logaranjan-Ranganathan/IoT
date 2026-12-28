@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IoT &amp; Embedded Systems Engineer Roadmap</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--s:1;--bg:#050b1f;--cy:#00e5ff;--bl:#3d7bff;--pu:#a45cff;--gr:#2cff8a;--or:#ff9a1f;--go:#ffd24a;--tx:#e8f1ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:#02050f;color:var(--tx);font-family:"Segoe UI",Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{margin:20px auto;width:calc(1280px*var(--s));height:calc(1920px*var(--s))}
+.sheet{width:1280px;height:1920px;transform:scale(var(--s));transform-origin:0 0;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:34px 40px 28px;
+  background:
+   radial-gradient(900px 600px at 12% 0%,rgba(0,229,255,.17),transparent 60%),
+   radial-gradient(900px 700px at 100% 100%,rgba(164,92,255,.2),transparent 60%),
+   linear-gradient(rgba(61,123,255,.07) 1px,transparent 1px) 0 0/32px 32px,
+   linear-gradient(90deg,rgba(61,123,255,.07) 1px,transparent 1px) 0 0/32px 32px,
+   var(--bg);
+  box-shadow:inset 0 0 0 3px rgba(0,229,255,.55),inset 0 0 40px rgba(0,229,255,.25)}
+.sheet>*{position:relative;z-index:1}
+.traces{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important;pointer-events:none}
+/* colour tiers */
+.g{--c:#2cff8a;--g:rgba(44,255,138,.38)}
+.c{--c:#00e5ff;--g:rgba(0,229,255,.38)}
+.b{--c:#4d86ff;--g:rgba(77,134,255,.42)}
+.p{--c:#b070ff;--g:rgba(176,112,255,.42)}
+.o{--c:#ff9a1f;--g:rgba(255,154,31,.42)}
+.go{--c:#ffd24a;--g:rgba(255,210,74,.4)}
+/* header (sheets 2-5) */
+.bar{display:flex;justify-content:space-between;align-items:center;height:54px;border-bottom:2px solid rgba(0,229,255,.5);font-weight:800;letter-spacing:.12em;font-size:20px}
+.bar b{color:var(--cy)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px;font-weight:700;letter-spacing:.06em}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:4px;background:var(--c);box-shadow:0 0 10px var(--c)}
+/* hero (sheet 1) */
+.tag{font-size:19px;font-weight:800;letter-spacing:.35em;color:var(--cy)}
+h1{margin:6px 0 0;font-weight:900;line-height:1;letter-spacing:.01em;text-shadow:0 0 24px rgba(0,229,255,.55)}
+h1 .l1{display:block;font-size:72px;color:#fff}
+h1 .l2{display:block;font-size:92px;background:linear-gradient(90deg,var(--cy),var(--bl),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 16px rgba(0,229,255,.5))}
+.sub{margin-top:8px;font-size:25px;font-weight:800;letter-spacing:.14em;color:var(--go)}
+.hero{display:grid;grid-template-columns:1.15fr 1.15fr 1fr .8fr;gap:14px;align-items:end;margin-top:10px;padding-bottom:10px;border-bottom:3px solid var(--cy);box-shadow:0 8px 18px -10px var(--cy);height:196px}
+.hero div{text-align:center;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--cy)}
+.hero svg{display:block;width:100%;height:150px;filter:drop-shadow(0 0 12px rgba(0,229,255,.55))}
+/* levels */
+.levels{flex:1;display:flex;flex-direction:column;gap:20px;position:relative;margin-top:14px}
+.levels::before{content:"";position:absolute;left:40px;top:-12px;bottom:-12px;width:5px;border-radius:3px;background:linear-gradient(var(--gr),var(--cy),var(--bl),var(--pu),var(--or));box-shadow:0 0 16px var(--cy),0 0 32px rgba(0,229,255,.4)}
+.row{flex:1;display:grid;grid-template-columns:84px 1fr;align-items:center;position:relative}
+.row:not(:last-child)::after{content:"";position:absolute;left:30px;bottom:-17px;border:10px solid transparent;border-top:14px solid var(--c);border-bottom:0;filter:drop-shadow(0 0 6px var(--c))}
+.badge{width:78px;height:78px;border-radius:50%;background:#050b1f;border:4px solid var(--c);color:var(--c);display:grid;place-items:center;font-size:34px;font-weight:900;box-shadow:0 0 18px var(--c),inset 0 0 14px var(--g);margin-left:1px}
+.card{border:2px solid var(--c);border-radius:22px;padding:14px 18px;background:linear-gradient(135deg,rgba(12,24,58,.94),rgba(6,12,34,.94));box-shadow:0 0 24px var(--g),inset 0 0 22px rgba(255,255,255,.02)}
+.ch{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.ch svg{width:46px;height:46px;stroke:var(--c);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--c));flex:none}
+.ch h2{margin:0;font-size:26px;font-weight:900;letter-spacing:.03em;color:#fff;flex:1}
+.tier{font-size:14px;font-weight:900;letter-spacing:.14em;color:#04101f;background:var(--c);padding:5px 12px;border-radius:99px;box-shadow:0 0 12px var(--c)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 8px}
+.chip{font-size:15.5px;font-weight:600;padding:5px 10px 5px 24px;border-radius:10px;border:1px solid var(--g);background:rgba(255,255,255,.04);position:relative;line-height:1.15;display:flex;align-items:center;min-height:30px}
+.chip::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.proj{margin-top:10px;border:2px solid var(--go);border-radius:14px;background:rgba(255,210,74,.09);padding:7px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 0 16px rgba(255,210,74,.28)}
+.proj svg{width:28px;height:28px;stroke:var(--go);fill:rgba(255,210,74,.25);stroke-width:2.2;stroke-linejoin:round;flex:none}
+.proj small{display:block;font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--go)}
+.proj span{font-size:19px;font-weight:800;color:#fff}
+.cap .proj{border-width:3px;background:rgba(255,210,74,.16);box-shadow:0 0 28px rgba(255,210,74,.55)}
+.cap .card{border-color:var(--go);box-shadow:0 0 34px rgba(255,210,74,.5)}
+/* footer */
+.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px;margin-top:22px}
+.mile{flex:1;display:flex;align-items:center;gap:12px;border:2px solid var(--go);border-radius:14px;padding:8px 16px;background:rgba(255,210,74,.08);font-weight:900;letter-spacing:.06em;font-size:17px;color:var(--go);box-shadow:0 0 16px rgba(255,210,74,.3)}
+.mile svg{width:26px;height:26px;flex:none;stroke:var(--go);fill:var(--go)}
+.prog{width:360px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--cy)}
+.seg{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin-top:5px}
+.seg i{height:12px;border-radius:3px;background:rgba(255,255,255,.1)}
+.seg i.on{background:linear-gradient(90deg,var(--cy),var(--gr));box-shadow:0 0 8px var(--cy)}
+/* sheet 5 */
+.sec{margin-top:18px}
+.sec h3{margin:0 0 10px;font-size:23px;font-weight:900;letter-spacing:.14em;display:flex;align-items:center;gap:12px;color:var(--c)}
+.sec h3::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--c),transparent);box-shadow:0 0 10px var(--c)}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.tile{display:flex;align-items:center;gap:9px;border:1.5px solid var(--c);border-radius:14px;padding:8px 9px;background:rgba(10,20,50,.85);box-shadow:0 0 12px var(--g);min-height:58px}
+.mono{width:38px;height:38px;border-radius:10px;border:2px solid var(--c);color:var(--c);display:grid;place-items:center;font-weight:900;font-size:15px;flex:none;background:rgba(255,255,255,.04)}
+.tile svg{width:38px;height:38px;flex:none;stroke:var(--c);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:14.5px;font-weight:700;line-height:1.15}
+.hwgrid .tile{min-height:70px}
+.tl{position:relative}
+.tlrow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;position:relative}
+.tlrow::before{content:"";position:absolute;left:8%;right:8%;top:23px;height:4px;background:linear-gradient(90deg,var(--cy),var(--pu));box-shadow:0 0 12px var(--cy)}
+.tlrow+.tlrow{margin-top:14px}
+.tlink{position:absolute;right:calc(100%/12 - 2px);top:23px;width:4px;height:calc(50% + 12px);background:var(--pu);box-shadow:0 0 12px var(--pu)}
+.tn{text-align:center;position:relative}
+.tn .dot{width:50px;height:50px;margin:0 auto;border-radius:50%;background:var(--bg);border:3px solid var(--c);color:var(--c);display:grid;place-items:center;font-weight:900;font-size:21px;box-shadow:0 0 14px var(--c)}
+.tn .box{margin-top:7px;border:1.5px solid var(--c);border-radius:12px;padding:6px 6px;background:rgba(10,20,50,.85);min-height:88px}
+.tn .mo{font-size:12.5px;font-weight:900;letter-spacing:.1em;color:var(--go)}
+.tn .nm{font-size:14.5px;font-weight:700;line-height:1.15;margin-top:3px}
+.tn .lv{font-size:12px;color:#9fb6d8;margin-top:3px}
+.root{width:560px;margin:0 auto;text-align:center;font-weight:900;letter-spacing:.08em;font-size:19px;padding:12px 18px;border:3px solid var(--go);border-radius:16px;color:var(--go);background:rgba(255,210,74,.1);box-shadow:0 0 24px rgba(255,210,74,.5)}
+.branches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;padding-top:30px}
+.branches::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:30px;border:3px solid var(--go);border-bottom:0;border-radius:14px 14px 0 0;opacity:.9}
+.branches::after{content:"";position:absolute;top:-14px;left:50%;height:14px;width:3px;background:var(--go)}
+.br{border:2px solid var(--c);border-radius:16px;padding:10px;background:rgba(10,20,50,.88);box-shadow:0 0 16px var(--g)}
+.br h4{margin:0 0 8px;font-size:15px;font-weight:900;letter-spacing:.06em;color:var(--c);text-align:center;line-height:1.2}
+.role{font-size:14.5px;font-weight:600;border:1px solid var(--g);border-radius:9px;padding:6px 9px;margin-top:5px;background:rgba(255,255,255,.04);line-height:1.15}
+.quote{margin-top:auto;padding-top:14px;text-align:center;font-size:21px;font-weight:900;letter-spacing:.08em;color:var(--go);text-shadow:0 0 14px rgba(255,210,74,.5)}
+@media print{
+ @page{size:1280px 1920px;margin:0}
+ html,body{background:none}
+ .wrap{margin:0;width:1280px;height:1920px;page-break-after:always;break-after:page}
+ .sheet{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ================= DATA (edit freely) ================= */
+const TIERS={g:'BEGINNER',c:'INTERMEDIATE',b:'ADVANCED',p:'PROFESSIONAL',o:'INDUSTRIAL'};
+const L=[
+{t:'ELECTRONICS FUNDAMENTALS',k:'g',top:['Voltage, Current & Resistance',`Ohm's & Kirchhoff's Laws`,'Series & Parallel Circuits','Resistors & Capacitors','Diodes & LEDs','Transistors as Switches','Voltage Regulators','Breadboarding & Soldering','Multimeter Measurements'],p:'LED Circuit and Regulated Power Supply'},
+{t:'DIGITAL ELECTRONICS',k:'g',top:['Number Systems','Logic Gates','Boolean Algebra','Combinational Logic','Flip-Flops & Latches','Counters & Registers','Finite State Machines','555 Timer','Simulation (Wokwi / Proteus)'],p:'Digital Counter and Traffic Light Controller'},
+{t:'PROGRAMMING FUNDAMENTALS',k:'g',top:['C/C++ Syntax','Data Types & Operators','Loops & Conditionals','Functions','Arrays & Strings','Pointers & Structs','Menus & File/Serial I/O','Debugging','Git Basics'],p:'Menu-Driven Sensor Data Management System'},
+{t:'MICROCONTROLLERS',k:'c',top:['Arduino & AVR Architecture','GPIO & Digital I/O','Timers & Counters','External Interrupts','PWM','ADC & DAC','Flash, SRAM & EEPROM','Reading Datasheets','Low-Power Basics'],p:'Interrupt-Based Digital Stopwatch'},
+{t:'SENSORS AND INTERFACING',k:'c',top:['Temperature & Humidity','Ultrasonic Distance','IR & PIR Motion','Light & Gas Sensors','IMU (Accel/Gyro)','Signal Conditioning','I2C & SPI Interfacing','OLED & LCD Displays','Calibration & Filtering'],p:'Multi-Sensor Environmental Monitoring Station'},
+{t:'ACTUATORS AND MOTOR CONTROL',k:'c',top:['DC Motors','Servo Motors','Stepper Motors','H-Bridge Drivers','PWM Speed Control','Relays & MOSFETs','Encoders & Feedback','PID Control','Arm Kinematics'],p:'Speed-Controlled Robot Car and Robotic Arm'},
+{t:'COMMUNICATION PROTOCOLS',k:'c',top:['UART','I2C','SPI','CAN Bus','RS-485','Bluetooth & BLE','Wi-Fi','ESP-NOW','LoRa'],p:'Wireless Communication Between Two ESP32 Boards'},
+{t:'INTERNET OF THINGS',k:'b',top:['IoT Architecture','Wi-Fi Provisioning','MQTT','HTTP & REST APIs','CoAP','OTA Updates','Home Assistant','TLS & Device Security','Voice Assistant Control'],p:'Internet-Based Smart Home Automation'},
+{t:'CLOUD AND DATABASES',k:'b',top:['AWS IoT Core','Azure IoT Hub','Google Cloud Platform','Firebase','SQL: MySQL & PostgreSQL','InfluxDB Time-Series','Data Modelling','REST API Backends','Cloud Rules & Alerts'],p:'Cloud-Based Real-Time Sensor Data Logger'},
+{t:'DASHBOARD AND APPLICATION DEVELOPMENT',k:'b',top:['Node-RED','Grafana','Blynk','HTML, CSS & JavaScript','React Web Apps','Flutter Mobile Apps','WebSockets','Authentication & Roles','UI/UX for IoT'],p:'Mobile and Web-Based IoT Control Dashboard'},
+{t:'ADVANCED EMBEDDED SYSTEMS',k:'b',top:['ARM Cortex-M Architecture','STM32CubeIDE & HAL','Register-Level Programming','DMA','Bootloaders','Low-Power Modes','Peripheral Driver Writing','SWD/JTAG Debugging','Firmware Unit Testing'],p:'Custom STM32 Sensor Driver and Firmware'},
+{t:'REAL-TIME OPERATING SYSTEMS',k:'b',top:['FreeRTOS Basics','Tasks & Scheduling','Queues','Semaphores & Mutexes','Software Timers','Event Groups','Priority Inversion','Stack & Heap Analysis','Zephyr Introduction'],p:'Multitasking ESP32 Smart Monitoring System'},
+{t:'EMBEDDED LINUX',k:'p',top:['Linux Command Line','Shell Scripting','Python on Raspberry Pi','GPIO, I2C & SPI in Linux','systemd Services','Docker Containers','Device Tree','Yocto & Buildroot','Gateway Networking'],p:'Raspberry Pi-Based Industrial IoT Gateway'},
+{t:'PCB DESIGN AND HARDWARE DEVELOPMENT',k:'p',top:['KiCad Workflow','Schematic Capture','Footprints & Libraries','Layout & Routing','Power Integrity','EMI/EMC Basics','Gerber & Fabrication','SMD Assembly','Board Bring-Up'],p:'Design and Manufacture a Custom ESP32 IoT PCB'},
+{t:'ROBOTICS, AI AND EDGE COMPUTING',k:'p',top:['ROS 2','SLAM & Mapping','Path Planning','Computer Vision with OpenCV','TinyML','TensorFlow Lite','Edge Impulse','Sensor Fusion','Model Deployment on Edge'],p:'AI-Powered Autonomous Navigation Robot'},
+{t:'INDUSTRIAL IoT AND PRODUCT DEVELOPMENT',k:'o',top:['Modbus & OPC UA','PLC & SCADA Concepts','Predictive Maintenance','Digital Twins','IEC 62443 Security','Safety Standards','Product Lifecycle','Certification & Compliance','Technical Documentation'],p:'AI-Powered Industrial IoT Monitoring and Automation System',cap:true}
+];
+const MILE=['MILESTONE 1: FOUNDATIONS COMPLETE (BUILD, COUNT, CODE, CONTROL)','MILESTONE 2: SENSE, ACT AND CONNECT','MILESTONE 3: CLOUD-CONNECTED AND REAL-TIME','FINAL CAPSTONE: INDUSTRY READY'];
+const TOOLS=['Arduino IDE','VS Code','PlatformIO','ESP-IDF','STM32CubeIDE','Keil µVision','KiCad','Altium Designer','Fritzing','Proteus','Wokwi','Git','GitHub','Docker','Node-RED','Grafana','MQTT Explorer','Postman','Wireshark','Saleae Logic','Edge Impulse','ROS 2','Home Assistant'];
+const HW=[['Arduino Uno','board'],['ESP32 DevKit','board'],['ESP8266 NodeMCU','board'],['STM32 Nucleo','board'],['Raspberry Pi 4','board'],['Raspberry Pi Pico','board'],['Breadboard','bread'],['Digital Multimeter','meter'],['Oscilloscope','scope'],['Logic Analyzer','scope'],['Soldering Station','iron'],['DHT22 Sensor','sensor'],['HC-SR04 Ultrasonic','sensor'],['MPU6050 IMU','sensor'],['Servo Motor','motor'],['Stepper Motor & Driver','motor'],['OLED Display','display'],['LoRa Module','radio']];
+const TL=[['1–2','Electronics Fundamentals','L1'],['3–4','Digital Electronics & Programming','L2–L3'],['5–6','Microcontrollers','L4'],['7–8','Sensors & Actuators','L5–L6'],['9–10','Protocols & IoT','L7–L8'],['11–12','Cloud, Databases & Dashboards','L9–L10'],['13–14','STM32 & Advanced Embedded','L11'],['15–16','Real-Time Operating Systems','L12'],['17–18','Embedded Linux','L13'],['19–20','PCB Design','L14'],['21–22','Robotics, AI & Edge','L15'],['23–24','Industrial IoT Capstone','L16']];
+const CAREERS=[['EMBEDDED SOFTWARE & FIRMWARE','c',['Embedded Software Engineer','Firmware Developer','RTOS Developer','Embedded Linux Engineer','Automotive Embedded Engineer']],['HARDWARE & PCB','p',['Embedded Hardware Engineer','PCB Design Engineer','Hardware Design Engineer']],['IoT & CLOUD SYSTEMS','b',['IoT Developer','IoT Solutions Architect','IoT Security Engineer']],['ROBOTICS, AI & AUTOMATION','o',['Robotics Engineer','Edge AI Engineer','Industrial Automation Engineer','Research & Development Engineer']]];
+
+/* ================= ICONS ================= */
+const ICO=[
+`<path d="M4 24h8l3-8 6 16 6-16 6 16 3-8h8"/>`,
+`<path d="M10 12h14a12 12 0 0 1 0 24H10z"/><path d="M2 18h8M2 30h8M36 24h10"/>`,
+`<path d="M18 14L6 24l12 10M30 14l12 10-12 10M27 10l-6 28"/>`,
+`<rect x="12" y="12" width="24" height="24" rx="3"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/>`,
+`<circle cx="14" cy="24" r="5"/><path d="M24 14a14 14 0 0 1 0 20M31 8a22 22 0 0 1 0 32"/>`,
+`<circle cx="24" cy="24" r="7"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/>`,
+`<rect x="3" y="16" width="14" height="16" rx="2"/><rect x="31" y="16" width="14" height="16" rx="2"/><path d="M20 20h8l-3-3M28 28h-8l3 3"/>`,
+`<path d="M6 18a26 26 0 0 1 36 0M12 25a18 18 0 0 1 24 0M18 32a9 9 0 0 1 12 0"/><circle cx="24" cy="38" r="2"/>`,
+`<path d="M14 36a8 8 0 0 1-1-16 11 11 0 0 1 21 2 7 7 0 0 1 0 14z"/>`,
+`<rect x="4" y="8" width="40" height="30" rx="3"/><path d="M10 32V24M18 32V18M26 32V22M34 32V14M16 43h16"/>`,
+`<rect x="10" y="10" width="28" height="28" rx="2"/><rect x="18" y="18" width="12" height="12"/><path d="M16 4v6M24 4v6M32 4v6M16 38v6M24 38v6M32 38v6M4 16h6M4 24h6M4 32h6M38 16h6M38 24h6M38 32h6"/>`,
+`<circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 5"/>`,
+`<rect x="4" y="8" width="40" height="32" rx="3"/><path d="M11 18l7 6-7 6M22 32h12"/>`,
+`<rect x="6" y="8" width="36" height="32" rx="3"/><circle cx="14" cy="16" r="2"/><circle cx="34" cy="32" r="2"/><path d="M16 16h10l6 6v6M14 32h12"/>`,
+`<path d="M8 42h16M16 42V30l12-14 10 6"/><circle cx="16" cy="30" r="3"/><circle cx="28" cy="16" r="3"/><path d="M38 22l4 6M38 22l-3 7"/>`,
+`<path d="M4 42V22l12 8V22l12 8V10h8v32z"/><path d="M10 42v-4M22 42v-4"/>`];
+const MI={
+board:`<rect x="4" y="8" width="24" height="16" rx="2"/><rect x="12" y="12" width="8" height="8"/><path d="M8 4v4M24 4v4M8 24v4M24 24v4"/>`,
+bread:`<rect x="3" y="6" width="26" height="20" rx="2"/><path d="M7 11h18M7 16h18M7 21h18" stroke-dasharray="2 3"/>`,
+meter:`<rect x="8" y="3" width="16" height="26" rx="3"/><rect x="11" y="7" width="10" height="6"/><circle cx="16" cy="21" r="4"/>`,
+scope:`<rect x="3" y="5" width="26" height="20" rx="2"/><path d="M6 17q3-9 5 0t5 0 5 0 5-3M10 28h12"/>`,
+iron:`<path d="M5 27L17 15M15 13l4-4 6 6-4 4z"/>`,
+sensor:`<circle cx="10" cy="16" r="4"/><path d="M18 9a10 10 0 0 1 0 14M24 5a16 16 0 0 1 0 22"/>`,
+motor:`<circle cx="16" cy="16" r="5"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6M7 7l4 4M21 21l4 4M25 7l-4 4M11 21l-4 4"/>`,
+display:`<rect x="3" y="7" width="26" height="16" rx="2"/><path d="M7 15h6M7 19h12M12 27h8"/>`,
+radio:`<path d="M5 12a16 16 0 0 1 22 0M9 17a10 10 0 0 1 14 0"/><circle cx="16" cy="23" r="2"/>`};
+const FLAG=`<svg viewBox="0 0 24 24"><path d="M5 22V3M5 4h13l-3 4 3 4H5"/></svg>`;
+const BANNER=`<svg viewBox="0 0 24 24"><path d="M5 22V3h2v19zM8 4h12l-3 4 3 4H8z"/></svg>`;
+
+/* ================= HERO ART ================= */
+const ESP=`<svg viewBox="0 0 280 160"><defs><linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#eef3f9"/><stop offset="1" stop-color="#8794a5"/></linearGradient></defs>
+<rect x="6" y="20" width="268" height="120" rx="10" fill="#0c1118" stroke="#00e5ff" stroke-width="2"/>
+<line x1="20" y1="31" x2="262" y2="31" stroke="#e0b84a" stroke-width="7" stroke-dasharray="5 6"/>
+<line x1="20" y1="129" x2="262" y2="129" stroke="#e0b84a" stroke-width="7" stroke-dasharray="5 6"/>
+<rect x="2" y="62" width="34" height="38" rx="3" fill="#b4bfcc"/><rect x="8" y="70" width="22" height="22" fill="#4a5461"/>
+<rect x="48" y="54" width="28" height="28" rx="2" fill="#1c2430" stroke="#5b6a7c"/>
+<rect x="48" y="92" width="14" height="10" fill="#1c2430" stroke="#5b6a7c"/>
+<circle cx="90" cy="100" r="4" fill="#2cff8a"/><circle cx="104" cy="100" r="4" fill="#ff4d4d"/>
+<rect x="118" y="44" width="98" height="74" rx="3" fill="url(#mt)"/>
+<text x="167" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="#1b2430" font-family="Arial">ESP32</text>
+<path d="M224 56h8v40h8v-40h8v40h8v-40h8" fill="none" stroke="#e0b84a" stroke-width="3.5"/></svg>`;
+const STM=`<svg viewBox="0 0 300 150"><rect x="4" y="18" width="292" height="116" rx="8" fill="#1d3a73" stroke="#4d86ff" stroke-width="2"/>
+<rect x="14" y="26" width="272" height="9" fill="#e0b84a" opacity=".85" stroke-dasharray="4 3"/>
+<rect x="14" y="117" width="272" height="9" fill="#e0b84a" opacity=".85"/>
+<path d="M92 20v112" stroke="#0d1f45" stroke-width="3" stroke-dasharray="5 4"/>
+<rect x="0" y="52" width="30" height="34" rx="3" fill="#b4bfcc"/>
+<rect x="38" y="56" width="36" height="26" rx="2" fill="#10182b" stroke="#6d86b8"/>
+<rect x="136" y="46" width="62" height="62" rx="3" fill="#161b24" stroke="#9aa7bb"/>
+<circle cx="146" cy="56" r="3" fill="#9aa7bb"/>
+<text x="167" y="82" text-anchor="middle" font-size="15" font-weight="800" fill="#e9eef7" font-family="Arial">STM32</text>
+<circle cx="110" cy="100" r="4" fill="#2cff8a"/><circle cx="224" cy="62" r="7" fill="#ff4d4d"/><rect x="238" y="80" width="30" height="20" rx="2" fill="#ccd5e2"/></svg>`;
+const RPI=`<svg viewBox="0 0 260 170"><rect x="6" y="12" width="248" height="150" rx="10" fill="#1a8a42" stroke="#2cff8a" stroke-width="2"/>
+<rect x="22" y="20" width="200" height="14" fill="#14161c"/><path d="M26 27h192" stroke="#e0b84a" stroke-width="7" stroke-dasharray="4 4"/>
+<rect x="96" y="58" width="56" height="56" rx="3" fill="#c9d1dc" stroke="#7d8896"/><rect x="108" y="70" width="32" height="32" fill="#9aa5b4"/>
+<rect x="38" y="62" width="30" height="24" fill="#10151c"/><rect x="170" y="78" width="26" height="26" fill="#10151c"/>
+<rect x="186" y="44" width="68" height="34" fill="#b4bfcc" stroke="#6f7a89"/><rect x="186" y="84" width="68" height="34" fill="#b4bfcc" stroke="#6f7a89"/>
+<rect x="196" y="124" width="58" height="34" rx="2" fill="#c3cddb" stroke="#6f7a89"/>
+<rect x="30" y="138" width="40" height="18" rx="2" fill="#10151c"/><rect x="84" y="138" width="40" height="18" rx="2" fill="#10151c"/>
+<circle cx="18" cy="24" r="5" fill="#0a3a1b"/><circle cx="242" cy="24" r="0"/></svg>`;
+const ARM=`<svg viewBox="0 0 200 200"><rect x="30" y="176" width="120" height="16" rx="5" fill="#3a465c" stroke="#00e5ff" stroke-width="2"/>
+<rect x="64" y="150" width="52" height="28" rx="5" fill="#223052" stroke="#4d86ff" stroke-width="2"/>
+<circle cx="90" cy="148" r="12" fill="#0a1230" stroke="#ff9a1f" stroke-width="3"/>
+<path d="M84 142L64 72" stroke="#ff9a1f" stroke-width="16" stroke-linecap="round"/>
+<circle cx="64" cy="70" r="11" fill="#0a1230" stroke="#00e5ff" stroke-width="3"/>
+<path d="M64 70L126 42" stroke="#4d86ff" stroke-width="14" stroke-linecap="round"/>
+<circle cx="128" cy="42" r="9" fill="#0a1230" stroke="#2cff8a" stroke-width="3"/>
+<path d="M136 44l24 16M136 38l22-14" stroke="#cfd8e8" stroke-width="7" stroke-linecap="round"/></svg>`;
+
+/* ================= BUILDERS ================= */
+const pad=n=>String(n).padStart(2,'0');
+const traces=`<svg class="traces" viewBox="0 0 1280 1920" preserveAspectRatio="none" fill="none" stroke-width="3">
+<g stroke="#00e5ff" opacity=".22"><path d="M14 0V210l26 26V520l-22 22V900"/><path d="M1266 120V420l-24 24V860l22 22V1300"/><path d="M0 1700h180l24 24h240"/></g>
+<g stroke="#a45cff" opacity=".22"><path d="M1266 1920V1620l-24-24V1380"/><path d="M1280 60h-160l-24 24h-180"/><path d="M60 1920v-120l24-24h120"/></g>
+<g fill="#00e5ff" opacity=".35" stroke="none"><circle cx="14" cy="210" r="6"/><circle cx="1266" cy="420" r="6"/><circle cx="444" cy="1724" r="6"/></g>
+<g fill="#a45cff" opacity=".35" stroke="none"><circle cx="1242" cy="1380" r="6"/><circle cx="916" cy="84" r="6"/><circle cx="204" cy="1776" r="6"/></g></svg>`;
+const legend=`<div class="legend">${[['g','BEGINNER'],['c','INTERMEDIATE'],['b','ADVANCED'],['p','PROFESSIONAL'],['o','INDUSTRIAL APPLICATIONS'],['go','CAPSTONE PROJECTS & CAREER GOALS']].map(([k,t])=>`<span class="${k}"><i></i>${t}</span>`).join('')}</div>`;
+const prog=n=>`<div class="prog">PROGRESS: LEVELS ${n*4-3}–${n*4} OF 16<div class="seg">${Array.from({length:16},(_,i)=>`<i class="${i<n*4?'on':''}"></i>`).join('')}</div></div>`;
+const bar=(n,txt)=>`<div class="bar"><span>IoT &amp; EMBEDDED SYSTEMS <b>ENGINEER ROADMAP</b></span><span>SHEET ${n} / 5 · ${txt}</span></div>`;
+
+function levelRow(i){
+  const d=L[i];
+  return `<div class="row ${d.k}${d.cap?' cap':''}"><div class="badge">${pad(i+1)}</div>
+  <div class="card ${d.k}"><div class="ch"><svg viewBox="0 0 48 48">${ICO[i]}</svg><h2>${d.t}</h2><span class="tier">${TIERS[d.k]}</span></div>
+  <div class="chips">${d.top.map(t=>`<div class="chip">${t.replace(/&/g,'&amp;')}</div>`).join('')}</div>
+  <div class="proj go">${FLAG}<div><small>${d.cap?'FINAL CAPSTONE PROJECT':'PRACTICAL PROJECT'}</small><span>${d.p}</span></div></div></div></div>`;
+}
+function levelSheet(n){
+  const a=(n-1)*4;
+  const rows=[0,1,2,3].map(j=>levelRow(a+j)).join('');
+  const head=n===1?`
+   <div class="tag">ZERO TO INDUSTRY READY</div>
+   <h1><span class="l1">IoT &amp; EMBEDDED SYSTEMS</span><span class="l2">ENGINEER ROADMAP</span></h1>
+   <div class="sub">BEGINNER TO ADVANCED | ZERO TO INDUSTRY READY</div>
+   <div class="hero"><div>${ESP}ESP32</div><div>${STM}STM32</div><div>${RPI}RASPBERRY PI</div><div>${ARM}ROBOTIC ARM</div></div>
+   ${legend}`:`${bar(n,`LEVELS ${a+1}–${a+4}`)}${legend}`;
+  const nextTxt=n<4?`CONTINUES ON SHEET ${n+1} ▼`:'';
+  return `<section class="wrap"><div class="sheet">${traces}${head}
+  <div class="levels">${rows}</div>
+  <div class="foot"><div class="mile go">${BANNER}<span>${MILE[n-1]}</span></div>${prog(n)}</div></div></section>`;
+}
+function sheet5(){
+  const cols=['c','b','p','g','o'];
+  const tools=TOOLS.map((t,i)=>{const w=t.replace(/[^A-Za-z0-9µ ]/g,'').split(' ');const m=(w.length>1?w[0][0]+w[1][0]:t.slice(0,2)).toUpperCase();return `<div class="tile ${cols[i%5]}"><div class="mono">${m}</div><b>${t}</b></div>`}).join('');
+  const hw=HW.map(([n,ic],i)=>`<div class="tile ${cols[i%5]}"><svg viewBox="0 0 32 32">${MI[ic]}</svg><b>${n}</b></div>`).join('');
+  const node=(t,i)=>`<div class="tn ${i<4?'g':i<8?'c':i<10?'b':'p'}${i===11?' o':''}"><div class="dot">${i+1}</div><div class="box"><div class="mo">MONTH ${t[0]}</div><div class="nm">${t[1]}</div><div class="lv">${t[2]}</div></div></div>`;
+  const nodes=TL.map(node);
+  const tlHtml=`<div class="tl"><div class="tlrow">${nodes.slice(0,6).join('')}</div><div class="tlrow">${nodes.slice(6).reverse().join('')}<div class="tlink"></div></div></div>`;
+  const br=CAREERS.map(([t,k,r])=>`<div class="br ${k}"><h4>${t}</h4>${r.map(x=>`<div class="role">${x}</div>`).join('')}</div>`).join('');
+  return `<section class="wrap"><div class="sheet">${traces}${bar(5,'TOOLS · HARDWARE · TIMELINE · CAREERS')}
+  <div class="sec c"><h3>DEVELOPER TOOLS &amp; SOFTWARE (23)</h3><div class="tiles">${tools}</div></div>
+  <div class="sec b"><h3>HARDWARE COLLECTION (18)</h3><div class="tiles hwgrid">${hw}</div></div>
+  <div class="sec p"><h3>SUGGESTED 24-MONTH LEARNING PLAN</h3>${tlHtml}</div>
+  <div class="sec go"><h3>CAREER TREE (15 ROLES)</h3><div class="root">INDUSTRY-READY IoT AND EMBEDDED ENGINEER</div><div class="branches">${br}</div></div>
+  <div class="quote">CONSISTENCY BEATS INTENSITY: BUILD, DOCUMENT AND SHARE A PROJECT EVERY WEEK</div>
+  ${legend}</div></section>`;
+}
+document.getElementById('app').innerHTML=[1,2,3,4].map(levelSheet).join('')+sheet5();
+function fit(){const ex=new URLSearchParams(location.search).has('export');
+  document.documentElement.style.setProperty('--s',ex?1:Math.min(1,(innerWidth-32)/1280));}
+fit();addEventListener('resize',fit);
+</script>
+</body>
+</html>
